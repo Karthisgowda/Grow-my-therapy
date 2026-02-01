@@ -168,14 +168,20 @@ function Services() {
       icon: Wind,
     },
     {
-      title: "Life Transitions",
-      desc: "Compassionate support for navigating relationship changes, identity exploration, and new life chapters.",
+      title: "Relationship Support",
+      desc: "Healing attachment wounds and improving connection through evidence-based relationship therapy.",
       icon: ArrowRight,
     },
   ];
 
   return (
     <Section id="services" bg="muted">
+      <div className="max-w-xl mb-16">
+        <h2 className="font-serif text-4xl md:text-5xl text-foreground mb-6">Specialized Care</h2>
+        <p className="text-lg text-muted-foreground leading-relaxed">
+          Focused on trauma-informed modalities that bridge the gap between mind and body for lasting change.
+        </p>
+      </div>
       <motion.div
         initial="hidden"
         whileInView="visible"
@@ -456,6 +462,59 @@ function Contact() {
   );
 }
 
+function FAQ() {
+  const faqs = [
+    {
+      q: "What can I expect in the first session?",
+      a: "Our first session is a collaborative exploration. We'll discuss your history, your current challenges, and what you hope to achieve through our somatic and trauma-informed work together."
+    },
+    {
+      q: "Do you accept insurance?",
+      a: "Yes, I am in-network with Aetna, Blue Cross Blue Shield, Cigna, and United Healthcare. I also offer sliding scale options for select clients."
+    },
+    {
+      q: "Is telehealth an option?",
+      a: "Absolutely. I provide secure, HIPAA-compliant telehealth sessions for residents throughout Oregon and California, as well as in-person sessions at my Portland office."
+    }
+  ];
+
+  return (
+    <Section id="faq" bg="muted">
+      <div className="max-w-3xl mx-auto">
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeIn}
+          className="text-center mb-16"
+        >
+          <h2 className="font-serif text-4xl md:text-5xl text-foreground mb-6">Frequently Asked Questions</h2>
+          <p className="text-lg text-muted-foreground">Common questions about starting your therapeutic journey.</p>
+        </motion.div>
+
+        <motion.div 
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="space-y-6"
+        >
+          {faqs.map((faq, i) => (
+            <motion.div 
+              key={i}
+              variants={fadeIn}
+              className="bg-white p-8 rounded-2xl shadow-sm border border-border/50 hover:border-primary/30 transition-colors"
+            >
+              <h4 className="font-serif text-xl font-bold mb-3">{faq.q}</h4>
+              <p className="text-muted-foreground leading-relaxed">{faq.a}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+    </Section>
+  );
+}
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground font-sans">
@@ -466,6 +525,7 @@ export default function Home() {
         <Services />
         <Office />
         <About />
+        <FAQ />
         <Contact />
       </main>
       <Footer />
