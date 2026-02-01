@@ -1,4 +1,3 @@
-# replit.md
 
 ## Overview
 
@@ -61,7 +60,3 @@ The `shared/` directory contains code used by both frontend and backend:
 ### Fonts
 - Google Fonts: Inter (sans-serif), Lora (serif), Fira Code, Geist Mono
 
-### Replit-specific Plugins
-- `@replit/vite-plugin-runtime-error-modal`: Runtime error overlay
-- `@replit/vite-plugin-cartographer`: Development tooling
-- `@replit/vite-plugin-dev-banner`: Development banner
