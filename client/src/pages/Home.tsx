@@ -54,7 +54,12 @@ function Hero() {
             Accepting New Clients in Portland
           </motion.div>
           
-          <motion.h1 variants={fadeIn} className="font-serif text-5xl md:text-6xl lg:text-7xl leading-[1.1] text-foreground">
+          <motion.h1 
+            variants={fadeIn} 
+            className="font-serif text-5xl md:text-6xl lg:text-7xl leading-[1.1] text-foreground"
+            whileHover={{ scale: 1.02 }}
+            transition={{ type: "spring", stiffness: 300 }}
+          >
             Reclaim Your Peace. <span className="text-primary italic">Heal from Within.</span>
           </motion.h1>
           
@@ -73,15 +78,19 @@ function Hero() {
         </motion.div>
       </div>
 
-      <div className="flex-1 order-1 md:order-2 relative h-[50vh] md:h-auto overflow-hidden">
-        {/* Therapist Portrait - Professional and warm */}
-        <img 
-          src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=2788&auto=format&fit=crop" 
-          alt="Dr. Maya Reynolds" 
-          className="w-full h-full object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#FDFBF7] via-transparent to-transparent md:hidden" />
-      </div>
+        <motion.div 
+          className="flex-1 order-1 md:order-2 relative h-[50vh] md:h-auto overflow-hidden"
+          whileHover={{ scale: 1.02 }}
+          transition={{ duration: 0.5 }}
+        >
+          {/* Therapist Portrait - Professional and warm */}
+          <img 
+            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=2788&auto=format&fit=crop" 
+            alt="Dr. Maya Reynolds" 
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#FDFBF7] via-transparent to-transparent md:hidden" />
+        </motion.div>
     </section>
   );
 }
@@ -126,7 +135,8 @@ function Approach() {
           <motion.div 
             key={i} 
             variants={fadeIn}
-            className="flex flex-col items-center gap-4 p-6 rounded-2xl bg-background border border-border/50 shadow-sm"
+            whileHover={{ y: -10, scale: 1.05 }}
+            className="flex flex-col items-center gap-4 p-6 rounded-2xl bg-background border border-border/50 shadow-sm transition-shadow hover:shadow-xl hover:border-primary/20"
           >
             <div className="p-4 rounded-full bg-primary/10 text-primary">
               <f.icon size={32} />
