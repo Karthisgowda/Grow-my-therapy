@@ -50,21 +50,23 @@ function Hero() {
           variants={staggerContainer}
           className="max-w-xl space-y-8"
         >
-          <motion.div variants={fadeIn} className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-medium text-sm tracking-wide">
+          <motion.div 
+            variants={fadeIn} 
+            whileHover={{ scale: 1.05 }}
+            className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-medium text-sm tracking-wide cursor-default"
+          >
             Accepting New Clients in Portland
           </motion.div>
           
           <motion.h1 
             variants={fadeIn} 
             className="font-serif text-5xl md:text-6xl lg:text-7xl leading-[1.1] text-foreground"
-            whileHover={{ scale: 1.02 }}
-            transition={{ type: "spring", stiffness: 300 }}
           >
             Reclaim Your Peace. <span className="text-primary italic">Heal from Within.</span>
           </motion.h1>
           
           <motion.p variants={fadeIn} className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-lg">
-            Specialized therapy for trauma recovery, anxiety, and somatic integration. A safe space to reconnect with your authentic self.
+            Specialized trauma recovery and somatic therapy in Portland, Oregon. We help you reconnect with your strengths and build resilience from the inside out.
           </motion.p>
           
           <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4 pt-4">
@@ -78,19 +80,23 @@ function Hero() {
         </motion.div>
       </div>
 
-        <motion.div 
-          className="flex-1 order-1 md:order-2 relative h-[50vh] md:h-auto overflow-hidden"
-          whileHover={{ scale: 1.02 }}
-          transition={{ duration: 0.5 }}
-        >
-          {/* Therapist Portrait - Professional and warm */}
-          <img 
-            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=2788&auto=format&fit=crop" 
-            alt="Dr. Maya Reynolds" 
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#FDFBF7] via-transparent to-transparent md:hidden" />
-        </motion.div>
+      <motion.div 
+        className="flex-1 order-1 md:order-2 relative h-[50vh] md:h-auto overflow-hidden group"
+        whileHover={{ scale: 1.02 }}
+        transition={{ duration: 0.5 }}
+      >
+        {/* Therapist Portrait - Professional and warm */}
+        <motion.img 
+          initial={{ scale: 1.1, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.2 }}
+          src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=2788&auto=format&fit=crop" 
+          alt="Dr. Maya Reynolds" 
+          className="w-full h-full object-cover object-center grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#FDFBF7] via-transparent to-transparent md:hidden" />
+        <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      </motion.div>
     </section>
   );
 }
@@ -170,29 +176,40 @@ function Services() {
 
   return (
     <Section id="services" bg="muted">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={staggerContainer}
+        className="grid grid-cols-1 md:grid-cols-3 gap-8"
+      >
         {services.map((service, index) => (
           <motion.div
             key={index}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.2, duration: 0.6 }}
-            className="bg-white p-8 rounded-3xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group"
+            variants={fadeIn}
+            whileHover={{ 
+              y: -12, 
+              scale: 1.02,
+              boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)" 
+            }}
+            className="bg-white p-8 rounded-3xl shadow-lg border border-transparent hover:border-primary/20 transition-all duration-500 group"
           >
-            <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+            <motion.div 
+              whileHover={{ rotate: 10, scale: 1.1 }}
+              className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors duration-300"
+            >
               <service.icon size={28} />
-            </div>
+            </motion.div>
             <h3 className="font-serif text-2xl font-bold mb-4">{service.title}</h3>
             <p className="text-muted-foreground leading-relaxed mb-6">
               {service.desc}
             </p>
-            <a href="#contact" className="inline-flex items-center text-primary font-medium hover:underline">
+            <a href="#contact" className="inline-flex items-center text-primary font-medium hover:gap-3 transition-all">
               Learn more <ArrowRight size={16} className="ml-2" />
             </a>
           </motion.div>
         ))}
-      </div>
+      </motion.div>
     </Section>
   );
 }
@@ -205,70 +222,76 @@ function Office() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          variants={fadeIn}
+          variants={staggerContainer}
           className="space-y-8"
         >
-          <div className="space-y-4">
+          <motion.div variants={fadeIn} className="space-y-4">
             <h2 className="font-serif text-4xl md:text-5xl text-foreground">A Sanctuary for Healing</h2>
-            <p className="text-xl text-primary font-medium">Located in the heart of Portland</p>
-          </div>
+            <p className="text-xl text-primary font-medium">Located in the heart of Portland, OR</p>
+          </motion.div>
           
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            Our space is intentionally designed to help you feel grounded, safe, and removed from the noise of daily life. 
-            From the moment you step in, you'll find a quiet refuge where you can truly focus on yourself.
-          </p>
+          <motion.p variants={fadeIn} className="text-lg text-muted-foreground leading-relaxed">
+            Our somatic-focused practice space is intentionally designed to help you feel grounded, safe, and removed from the noise of daily life. 
+            From the moment you step into our Portland office, you'll find a quiet refuge where you can truly focus on your healing journey.
+          </motion.p>
 
-          <ul className="space-y-4">
+          <motion.ul variants={staggerContainer} className="space-y-4">
             {[
               "Private, sound-proofed consultation rooms",
-              "Natural light and calming plant life",
+              "Natural light and calming somatic environment",
               "Complimentary organic tea and water",
-              "Comfortable waiting area with reading material"
+              "Comfortable waiting area with therapeutic resources"
             ].map((item, i) => (
-              <li key={i} className="flex items-center gap-3 text-foreground/80">
+              <motion.li key={i} variants={fadeIn} className="flex items-center gap-3 text-foreground/80">
                 <CheckCircle2 size={20} className="text-primary" />
                 <span>{item}</span>
-              </li>
+              </motion.li>
             ))}
-          </ul>
+          </motion.ul>
         </motion.div>
 
         <div className="grid grid-cols-2 gap-4">
           <motion.div 
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2, duration: 0.8 }}
             className="space-y-4 pt-12"
           >
             {/* Cozy therapy office corner */}
-            <img 
+            <motion.img 
+              whileHover={{ scale: 1.05 }}
               src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2301&auto=format&fit=crop" 
-              alt="Office interior" 
+              alt="Cozy Portland therapy office corner" 
               className="rounded-2xl shadow-lg w-full h-64 object-cover"
             />
             {/* Plants detail */}
-            <img 
+            <motion.img 
+              whileHover={{ scale: 1.05 }}
               src="https://images.unsplash.com/photo-1463936575829-25148e1db1b8?q=80&w=2980&auto=format&fit=crop" 
-              alt="Comfortable chair" 
+              alt="Calming plants in somatic therapy space" 
               className="rounded-2xl shadow-lg w-full h-48 object-cover"
             />
           </motion.div>
           <motion.div 
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.4 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.4, duration: 0.8 }}
             className="space-y-4"
           >
             {/* Window with natural light */}
-            <img 
-              src="https://pixabay.com/get/g69acd3f1835fa322ebed390e43cfc86266b6c055c01ed3652565a9675e6dd581636d9a7a341dcf1b54e61e16258a02845db307f9d9decce423aad74044f3bc0f_1280.jpg" 
-              alt="Natural light" 
+            <motion.img 
+              whileHover={{ scale: 1.05 }}
+              src="https://images.unsplash.com/photo-1541829070764-84a7d30dee62?q=80&w=2300&auto=format&fit=crop" 
+              alt="Natural light in Portland counseling office" 
               className="rounded-2xl shadow-lg w-full h-48 object-cover"
             />
             {/* Waiting area */}
-            <img 
+            <motion.img 
+              whileHover={{ scale: 1.05 }}
               src="https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?q=80&w=2968&auto=format&fit=crop" 
-              alt="Waiting area" 
+              alt="Safe waiting area for trauma recovery clients" 
               className="rounded-2xl shadow-lg w-full h-64 object-cover"
             />
           </motion.div>
@@ -281,46 +304,59 @@ function Office() {
 function About() {
   return (
     <Section id="about" bg="sage">
-      <div className="bg-white rounded-[2rem] p-8 md:p-16 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div className="relative order-2 md:order-1">
+      <motion.div 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={fadeIn}
+        className="bg-white rounded-[2rem] p-8 md:p-16 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-12 items-center overflow-hidden"
+      >
+        <motion.div 
+          className="relative order-2 md:order-1"
+          whileHover={{ rotate: -1 }}
+        >
           <div className="absolute -inset-4 border-2 border-primary/20 rounded-[2rem] -z-10 transform rotate-2" />
-          <img 
+          <motion.img 
+            initial={{ scale: 1.1, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.8 }}
             src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=2788&auto=format&fit=crop" 
             alt="Dr. Maya Reynolds smiling" 
             className="rounded-2xl w-full h-[500px] object-cover"
           />
-        </div>
+        </motion.div>
         
-        <div className="space-y-6 order-1 md:order-2">
-          <h2 className="font-serif text-4xl text-foreground">Meet Dr. Maya</h2>
-          <h3 className="text-xl text-primary font-medium">Licensed Psychologist, PsyD</h3>
+        <motion.div 
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="space-y-6 order-1 md:order-2"
+        >
+          <motion.h2 variants={fadeIn} className="font-serif text-4xl text-foreground">Meet Dr. Maya</motion.h2>
+          <motion.h3 variants={fadeIn} className="text-xl text-primary font-medium">Licensed Psychologist, PsyD</motion.h3>
           
-          <div className="space-y-4 text-muted-foreground leading-relaxed">
+          <motion.div variants={fadeIn} className="space-y-4 text-muted-foreground leading-relaxed">
             <p>
               I believe that we are all wired for healing. With over 15 years of clinical experience, 
               I specialize in helping adults navigate life's toughest transitions and recover from 
-              the lasting effects of trauma.
+              the lasting effects of trauma in Portland, Oregon.
             </p>
             <p>
               My practice is grounded in the understanding that true healing integrates the mind, body, and spirit. 
-              Using evidence-based somatic techniques, I help you release stored tension and rewrite the stories 
-              that no longer serve you.
+              Using evidence-based somatic techniques, I help you release stored tension and build sustainable resilience.
             </p>
-            <p>
-              Outside the therapy room, you can find me hiking the Pacific Northwest trails, tending to my 
-              ever-growing collection of houseplants, or practicing yoga.
-            </p>
-          </div>
+          </motion.div>
           
-          <div className="pt-4">
+          <motion.div variants={fadeIn} className="pt-4" whileHover={{ x: 10 }}>
             <img 
               src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Signature_sample.svg/1200px-Signature_sample.svg.png" 
               alt="Signature" 
               className="h-12 opacity-60" 
             />
-          </div>
-        </div>
-      </div>
+          </motion.div>
+        </motion.div>
+      </motion.div>
     </Section>
   );
 }
